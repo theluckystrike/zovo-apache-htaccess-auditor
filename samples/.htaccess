@@ -1,0 +1,16 @@
+# Sample .htaccess with common security findings
+Options +Indexes +FollowSymLinks
+ServerSignature On
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^go$ %{QUERY_STRING} [R=302,L]
+</IfModule>
+
+php_flag display_errors on
+AuthUserFile /Users/dev/site/.htpasswd

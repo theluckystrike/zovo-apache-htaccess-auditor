@@ -1,0 +1,289 @@
+{
+  "name": "zovo-apache-htaccess-auditor",
+  "displayName": "Apache & .htaccess Auditor",
+  "description": "Inspect .htaccess, httpd.conf, apache2.conf, httpd-vhosts.conf and httpd-ssl.conf offline in VS Code: directory listings, TLS, CORS, proxy and PHP flags.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-apache-htaccess-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-apache-htaccess-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-apache-htaccess-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "apache",
+    "htaccess",
+    "httpd",
+    "apache2",
+    "php",
+    "web-server",
+    "tls",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-apachehtaccess.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-apachehtaccess.viewer",
+        "displayName": "Apache & .htaccess Auditor",
+        "selector": [
+          { "filenamePattern": ".htaccess" },
+          { "filenamePattern": "httpd.conf" },
+          { "filenamePattern": "apache2.conf" },
+          { "filenamePattern": "httpd-vhosts.conf" },
+          { "filenamePattern": "httpd-ssl.conf" },
+          { "filenamePattern": "apache.conf" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoApacheHtaccess.openWith",
+        "title": "Open in Apache & .htaccess Auditor",
+        "category": "Apache & .htaccess Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoApacheHtaccess.openSample",
+        "title": "Open the Sample .htaccess Config",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.openWalkthrough",
+        "title": "Get Started",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.auditApacheHtaccessConfig",
+        "title": "Audit Apache and .htaccess config (Pro, 1 free try)",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.diffApacheHtaccessConfig",
+        "title": "Compare two Apache configs (Pro, 1 free try)",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.exportApacheHtaccessInventory",
+        "title": "Export Apache config report (Pro, 1 free try)",
+        "category": "Apache & .htaccess Auditor"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoPro.auditApacheHtaccessConfig",
+        "title": "Zovo Pro: Audit Apache and .htaccess config"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoPro.diffApacheHtaccessConfig",
+        "title": "Zovo Pro: Compare two Apache configs"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoPro.exportApacheHtaccessInventory",
+        "title": "Zovo Pro: Export Apache config report"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoTitle.auditApacheHtaccessConfig",
+        "title": "Zovo Pro: Audit Apache and .htaccess config"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoTitle.diffApacheHtaccessConfig",
+        "title": "Zovo Pro: Compare two Apache configs"
+      },
+      {
+        "command": "zovoApacheHtaccess.zovoTitle.exportApacheHtaccessInventory",
+        "title": "Zovo Pro: Export Apache config report"
+      },
+      {
+        "command": "zovoApacheHtaccess.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoApacheHtaccess.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoApacheHtaccess.zovoTitle.auditApacheHtaccessConfig",
+          "when": "activeCustomEditorId == 'zovo-apachehtaccess.viewer' && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoApacheHtaccess.zovoTitle.diffApacheHtaccessConfig",
+          "when": "activeCustomEditorId == 'zovo-apachehtaccess.viewer' && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoApacheHtaccess.zovoTitle.exportApacheHtaccessInventory",
+          "when": "activeCustomEditorId == 'zovo-apachehtaccess.viewer' && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoApacheHtaccess.openWith",
+          "when": "resourceFilename =~ /^(\\.htaccess|httpd(-vhosts|-ssl)?\\.conf|apache2?\\.conf)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoApacheHtaccess.zovoPro.auditApacheHtaccessConfig",
+          "when": "resourceFilename =~ /^(\\.htaccess|httpd(-vhosts|-ssl)?\\.conf|apache2?\\.conf)$/i && !explorerResourceIsFolder && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoApacheHtaccess.zovoPro.diffApacheHtaccessConfig",
+          "when": "resourceFilename =~ /^(\\.htaccess|httpd(-vhosts|-ssl)?\\.conf|apache2?\\.conf)$/i && !explorerResourceIsFolder && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoApacheHtaccess.zovoPro.exportApacheHtaccessInventory",
+          "when": "resourceFilename =~ /^(\\.htaccess|httpd(-vhosts|-ssl)?\\.conf|apache2?\\.conf)$/i && !explorerResourceIsFolder && config.zovoApacheHtaccess.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoApacheHtaccess.auditApacheHtaccessConfig", "when": "config.zovoApacheHtaccess.showProTools" },
+        { "command": "zovoApacheHtaccess.diffApacheHtaccessConfig", "when": "config.zovoApacheHtaccess.showProTools" },
+        { "command": "zovoApacheHtaccess.exportApacheHtaccessInventory", "when": "config.zovoApacheHtaccess.showProTools" },
+        { "command": "zovoApacheHtaccess.zovoPro.auditApacheHtaccessConfig", "when": "false" },
+        { "command": "zovoApacheHtaccess.zovoPro.diffApacheHtaccessConfig", "when": "false" },
+        { "command": "zovoApacheHtaccess.zovoPro.exportApacheHtaccessInventory", "when": "false" },
+        { "command": "zovoApacheHtaccess.zovoTitle.auditApacheHtaccessConfig", "when": "false" },
+        { "command": "zovoApacheHtaccess.zovoTitle.diffApacheHtaccessConfig", "when": "false" },
+        { "command": "zovoApacheHtaccess.zovoTitle.exportApacheHtaccessInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Apache & .htaccess Auditor",
+      "properties": {
+        "zovoApacheHtaccess.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Apache httpd and .htaccess config files up to this size open in Apache & .htaccess Auditor."
+        },
+        "zovoApacheHtaccess.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed directives, blocks, headers and findings shown on one page."
+        },
+        "zovoApacheHtaccess.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoApacheHtaccess.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Apache config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoApacheHtaccess.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.apachehtaccess.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoApacheHtaccess.start",
+        "title": "Get started with Apache & .htaccess Auditor",
+        "description": "Inspect .htaccess, httpd.conf, apache2.conf, httpd-vhosts.conf and httpd-ssl.conf files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Apache or .htaccess config",
+            "description": "Click any .htaccess, httpd.conf, apache2.conf, httpd-vhosts.conf or httpd-ssl.conf file in the Explorer, or run Open in Apache & .htaccess Auditor.\n[Open the sample .htaccess config](command:zovoApacheHtaccess.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An .htaccess file open in the viewer showing directives, blocks, headers and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoApacheHtaccess.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
